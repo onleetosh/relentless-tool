@@ -3,6 +3,11 @@ export const TEAM_COOKIE = "team_session";
 
 const PLACEHOLDER_SECRETS = new Set(["", "change-me"]);
 
+/** The PIN is optional: without TEAM_PIN, team pages and APIs are open. */
+export function teamPinEnabled(): boolean {
+  return !!process.env.TEAM_PIN;
+}
+
 /** Team sessions only work with a real PIN and a non-placeholder SESSION_SECRET. */
 export function teamAuthConfigured(): boolean {
   return !!process.env.TEAM_PIN && !PLACEHOLDER_SECRETS.has(process.env.SESSION_SECRET ?? "");

@@ -1,8 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { TEAM_COOKIE, isValidTeamToken } from "@/lib/auth/session";
+import { TEAM_COOKIE, isValidTeamToken, teamPinEnabled } from "@/lib/auth/session";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (!teamPinEnabled()) {
+    return pathname === "/team/login" ? NextResponse.redirect(new URL("/", req.url)) : NextResponse.next();
+  }
   if (pathname === "/team/login" || pathname === "/api/team/login") return NextResponse.next();
 
   if (await isValidTeamToken(req.cookies.get(TEAM_COOKIE)?.value)) return NextResponse.next();
