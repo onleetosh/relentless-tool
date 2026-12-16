@@ -5,6 +5,7 @@ import { countGoogleFormResponses } from "@/server/google";
 import { tripleseatConnected } from "@/server/tripleseat";
 import { appBaseUrlFromHeaders } from "@/lib/app-base-url";
 import LogoutButton from "@/components/LogoutButton";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { teamPinEnabled } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -133,15 +134,18 @@ export default async function ReviewFormsPage({
                       )}
                     </td>
                     <td>
-                      <a
-                        className="font-mono text-xs underline"
-                        href={guestUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Link to client form for event ${form.eventId}`}
-                      >
-                        Client form · {form.eventId}
-                      </a>
+                      <div className="flex min-w-0 items-start gap-2">
+                        <a
+                          className="min-w-0 flex-1 break-all font-mono text-xs underline"
+                          href={guestUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Link to client form for event ${form.eventId}`}
+                        >
+                          {guestUrl}
+                        </a>
+                        <CopyLinkButton text={guestUrl} eventId={form.eventId} />
+                      </div>
                     </td>
                   </tr>
                 );
