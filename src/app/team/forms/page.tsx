@@ -97,29 +97,16 @@ export default async function ReviewFormsPage({
                 const formSubmissions = submissions.filter((submission) => submission.formId === form.id);
                 const last = formSubmissions[0];
                 const guestUrl = form.googleFormUrl ?? `${base}/f/${form.slug}`;
-                const editUrl = form.googleFormId
-                  ? `https://docs.google.com/forms/d/${encodeURIComponent(form.googleFormId)}/edit`
-                  : null;
                 return (
                   <tr key={form.id} className="border-t border-stone-100 align-top">
                     <td className="py-2 font-mono">{form.eventId}</td>
                     <td>{form.title}</td>
                     <td>{form.items.length}</td>
                     <td>
-                      {editUrl ? (
-                        <>
-                          <Link href={`/team/events/${form.eventId}`} className="underline">
-                            {googleCounts.get(form.googleFormId!) ?? "?"} · View
-                          </Link>
-                          <a
-                            className="block text-xs text-stone-500 underline"
-                            href={editUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Open in Google Forms
-                          </a>
-                        </>
+                      {form.googleFormId ? (
+                        <Link href={`/team/events/${form.eventId}`} className="underline">
+                          {googleCounts.get(form.googleFormId) ?? "?"} · View
+                        </Link>
                       ) : (
                         <>
                           <Link href={`/team/events/${form.eventId}`} className="underline">
