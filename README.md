@@ -3,14 +3,14 @@
 A web app for event teams to collect and review client menu selections and submit finalized selections to Tripleseat.
 
 **Partner:** Relentless Restaurant Consulting  · **Partner's role:** Owner
-**Team:** Solo · **Course:** CMP 464/343 Product 2 · **Last updated:** Dec 16, 2026
+**Team:** Solo · **Course:** CMP 464/343 Product 2 · **Last updated:** Dec 17, 2026
 **Live demo:** [menu-tool-dev.vercel.app](https://menu-tool-dev.vercel.app)
 
 ---
 
 ## 1. About the Partner
 
-A New York–based hospitality consulting business owned by John Gargano, specializing in the planning and coordination of private and corporate events. These include rehearsal dinners, birthday celebrations, corporate dinners, cocktail receptions, and weddings.
+A New York–based hospitality consulting business owned by John Doe, specializing in the planning and coordination of private and corporate events. These include rehearsal dinners, birthday celebrations, corporate dinners, cocktail receptions, and weddings.
 
 In his role as Director of Events at Brass Restaurant, John oversees a team that uses Tripleseat to manage event details and coordinate planning. He is looking to streamline how client menu selections are collected, reviewed, and transferred into event records.
 
@@ -33,14 +33,14 @@ In his role as Director of Events at Brass Restaurant, John oversees a team that
 After discussing the team's needs with the owner and staff, I presented a proposed solution and workflow for the partner's review and approval before beginning development.
 
 **Problem Heard:**
-When an event is booked, menu options are sent to the client by email. The client replies with their selections, and a team member reviews the response and manually enters the selected items into Tripleseat.
+When an event is booked, menu selections are sent to a client by email. The client replies with their selections, and a team member reviews the response and manually enters the selected items into Tripleseat.
 
 **Proposed Tool:**
-A simple, web-based application integrated with Tripleseat to streamline menu selection, reduce manual work, and improve accuracy.
+A simple, web-based application integrated with Tripleseat and Google Forms to streamline menu selection, reduce manual menu creation, and improve accuracy.
 
 **Current implementation:**
-- Team access: A team member enters the shared PIN to open protected team pages and APIs.
-- Form setup: A team member enters the numeric Tripleseat event ID, uploads an Excel workbook or selects a saved template, then reviews and edits the menu items.
+- Team access: A team member enters the shared PIN to access private tool.
+- Form setup: A team member enters the Tripleseat event ID, uploads an Excel workbook or selects a saved template, then reviews and edits the menu items.
 - Form sharing: The app creates a public Google Form and provides a shareable client link.
 - Response review and submission: Google Forms stores client responses. A team member reviews them in the app and manually clicks **Send to Tripleseat** for each response; submissions are not sent automatically when a client submits the form.
 
@@ -48,10 +48,9 @@ A simple, web-based application integrated with Tripleseat to streamline menu se
 - Functionality unrelated to collecting and managing client menu selections.
 
 **What I Needed to Get Started:**
-- Tripleseat API credentials.
-- A test event to develop and test the integration.
-- A sample menu to use as test data.
-
+- Tripleseat API credentials
+- A test event
+- Sample menus
 
 ## 3. Workflow Map (before the app)
 
@@ -67,11 +66,11 @@ flowchart TD
 
 ## 4. Problem Statement
 
-When a client reached the menu selection stage, they return their selections through email in different formats. Some highlighted menu items, used shortened names, or crossed out options they did not want. This made it difficult for the partner to identify exactly what the client selected and match those choices with the full menu already entered in Tripleseat.
+When collecting menu selections from clients for an event, responses are typically received via email, often with highlighted menu items, shortened item names, or crossed-out options indicating what clients do not want. This makes it difficult for the partner to determine exactly which items clients have selected and match those selections to the full menu already configured in Tripleseat.
 
 The partner needs a standardized menu selection form where clients can easily select their preferred menu items and provide dietary information. The current MVP lets staff manually send those selections to the corresponding Tripleseat event; automatic transfer when a client submits the form is not implemented.
 
-The business will know the problem is solved when clients can submit their selections in a clear, consistent format, reducing the time and manual effort required to review preferences and update event menus in Tripleseat.
+The owner will know the problem is solved when collecting, reviewing, and reconciling client menu selections becomes a consistent, clear, and accurate process.
 
 ---
 
@@ -79,15 +78,15 @@ The business will know the problem is solved when clients can submit their selec
 
 | Area | Before the app | Desired | Gap |
 |---|---|---|---|
-| Sending the menu | PDF attached to an email | A link with the event's menu as checkboxes | No structured form |
+| Send menu to client | PDF attached to an email | A link with the event's menu as checkboxes | No structured form |
 | Collecting choices | Free-form email/phone replies | One submission with exact item names | Response are inconsistent |
 | Updating Menu | Coordinator edits a event menu to match the client selections | Items written to the event menu automatically | Manual re-entry |
 
 **Solution type: A Mix**
 
-A custom menu management tool that helps team members simplify guest menu selections, review submitted responses, and transfer finalized menu choices to Tripleseat.
+A custom tool that allows team members to create Google Forms with shareable links, review client submissions, and transfer finalized menu selections to the corresponding Tripleseat event.
 
-This approach is a good fit because it streamlines the existing menu selection process while integrating with Tripleseat, reducing manual work and making it easier to keep event menus accurate and up to date.
+This approach is a good fit because it streamlines the existing menu selection process by integrating Google Forms with Tripleseat. It simplifies the collection and review of client preferences while helping staff maintain accurate and up-to-date event menus.
 
 ---
 
@@ -169,7 +168,11 @@ flowchart LR
 
 ## 8. Solution Brief
 
-The events team needs an easier way to collect client menu choices and add finalized selections to the correct Tripleseat event. The app lets team members sign in with a shared PIN, create a menu form from an Excel workbook or saved template, review the items, and share a public Google Form link. Google Forms stores client responses; the team reviews them in the app and manually sends each response to Tripleseat. This reduces retyping while keeping a team member in control of each submission. Automatic sending when a client submits is planned but not implemented. The app does not send email confirmations.
+The events team needs a more efficient way to collect client menu selections and add finalized choices to the corresponding Tripleseat event. The application allows team members to sign in using a shared PIN, create menu forms from an Excel workbook or saved template, review the menu items, and generate a shareable Google Form link for clients.
+
+Google Forms collects and stores client responses, which team members can review within the application before manually transferring finalized selections to Tripleseat. This process reduces repetitive data entry while keeping a team member involved in reviewing and approving each submission.
+
+Automatic transfer of client selections to Tripleseat upon form submission is planned for a future version but is not currently implemented.
 
 ---
 
