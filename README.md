@@ -125,7 +125,7 @@ This approach is a good fit because it streamlines the existing menu selection p
 
 ### Surface
 - **Surface:** A browser-based Next.js application for the team, with public Google Forms for clients.
-- **Access control:** A shared `TEAM_PIN` and `SESSION_SECRET` protect the home page (`/`, the PIN screen is shown first), `/team/*`, `/api/team/*`, and `/api/tripleseat/connect` with an HTTP-only session cookie. Login attempts are rate-limited; there are no individual user accounts.
+- **Access control:** When both `TEAM_PIN` and a non-placeholder `SESSION_SECRET` are set, a shared PIN protects the home page (`/`), `/team/*`, `/api/team/*`, and `/api/tripleseat/connect` with an HTTP-only session cookie. If either is unset, these routes are accessible without the PIN. Login attempts are rate-limited; there are no individual user accounts.
 - **Why:** Team members create forms, review responses, and manually submit finalized selections to Tripleseat. Clients use a shareable Google Forms link without accessing the team app.
 
 ### Stack
