@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { TEAM_COOKIE, isValidTeamToken, teamPinEnabled } from "@/lib/auth/session";
+import { TEAM_COOKIE, isValidTeamToken, teamAuthConfigured } from "@/lib/auth/session";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (!teamPinEnabled()) {
+  if (!teamAuthConfigured()) {
     return pathname === "/team/login" ? NextResponse.redirect(new URL("/", req.url)) : NextResponse.next();
   }
   if (pathname === "/team/login" || pathname === "/api/team/login") return NextResponse.next();

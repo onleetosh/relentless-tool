@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
-import { teamPinEnabled } from "@/lib/auth/session";
+import { teamAuthConfigured } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export default function Home() {
           <h1 className="text-2xl font-semibold">Relentless Tool</h1>
           <p className="text-stone-600">Create client menu forms and review submissions from one place.</p>
         </div>
-        {teamPinEnabled() && <LogoutButton />}
+        {teamAuthConfigured() && <LogoutButton />}
       </header>
 
       <nav className="grid gap-4 sm:grid-cols-2" aria-label="Menu tools">

@@ -6,7 +6,7 @@ import { tripleseatConnected } from "@/server/tripleseat";
 import { appBaseUrlFromHeaders } from "@/lib/app-base-url";
 import LogoutButton from "@/components/LogoutButton";
 import CopyLinkButton from "@/components/CopyLinkButton";
-import { teamPinEnabled } from "@/lib/auth/session";
+import { teamAuthConfigured } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +47,7 @@ export default async function ReviewFormsPage({
             <Link href="/team/create" className="btn-secondary">
               Create form
             </Link>
-            {teamPinEnabled() && <LogoutButton />}
+            {teamAuthConfigured() && <LogoutButton />}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
